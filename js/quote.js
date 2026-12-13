@@ -96,8 +96,8 @@
     var current = service();
     var desc = {
       revelado: "Lightroom Classic · " + nf.format(R.packageQty) + " fotos por " + moneyShort(priceMap["revelado-package"]),
-      retrato: Number(T.minQty) > 0 ? "Desde " + nf.format(T.minQty) + " fotos · menos: " + moneyShort(c(T.belowMinUnitPrice)) + "/foto" : "Photoshop · por fotografía",
-      editorial: Number(E.minQty) > 0 ? "Desde " + nf.format(E.minQty) + " fotos · menos: " + moneyShort(c(E.belowMinUnitPrice)) + "/foto" : "Photoshop · por fotografía"
+      retrato: Number(T.minQty) > 0 ? moneyShort(c(T.unitPrice)) + "/foto a partir de " + nf.format(T.minQty) + " fotos en adelante · menos: " + moneyShort(c(T.belowMinUnitPrice)) + "/foto" : "Photoshop · por fotografía",
+      editorial: Number(E.minQty) > 0 ? moneyShort(c(E.unitPrice)) + "/foto a partir de " + nf.format(E.minQty) + " fotos en adelante · menos: " + moneyShort(c(E.belowMinUnitPrice)) + "/foto" : "Photoshop · por fotografía"
     };
     var tag = {
       revelado: "desde " + moneyShort(priceMap["revelado-min"]),
@@ -128,7 +128,7 @@
     if (s.type === "perPhoto") {
       var min = Number(s.minQty) || 0;
       if (!min) return moneyShort(c(s.unitPrice)) + " MXN por fotografía.";
-      if (qty && qty < min) return "Menos de " + nf.format(min) + " fotos: " + moneyShort(c(s.belowMinUnitPrice)) + " MXN por foto. Desde " + nf.format(min) + " fotos: " + moneyShort(c(s.unitPrice)) + " MXN por foto.";
+      if (qty && qty < min) return "Menos de " + nf.format(min) + " fotos: " + moneyShort(c(s.belowMinUnitPrice)) + " MXN por foto. A partir de " + nf.format(min) + " fotos en adelante: " + moneyShort(c(s.unitPrice)) + " MXN por foto.";
       return moneyShort(c(s.unitPrice)) + " MXN por foto a partir de " + nf.format(min) + " fotografías.";
     }
     if (qty && qty <= s.minimumUpTo) return "Tarifa mínima de " + moneyShort(c(s.minimumPrice)) + " MXN de 1 a " + nf.format(s.minimumUpTo) + " fotografías.";
@@ -172,7 +172,7 @@
       var unit = s.type === "perPhoto" ? Pricing.unitCents(key, qty) : null;
       if (s.type === "tiered" && qty <= s.minimumUpTo) help.textContent = "Hasta " + nf.format(s.minimumUpTo) + " fotografías aplica la tarifa mínima de " + moneyShort(c(s.minimumPrice)) + " MXN.";
       else if (s.type === "tiered") help.textContent = "Promedio de " + money(Math.round(base / qty)) + " por fotografía.";
-      else if (Number(s.minQty) > 0 && qty < s.minQty) help.textContent = "Con menos de " + nf.format(s.minQty) + " fotos el precio es de " + moneyShort(unit) + " por foto. Desde " + nf.format(s.minQty) + " fotos baja a " + moneyShort(c(s.unitPrice)) + ".";
+      else if (Number(s.minQty) > 0 && qty < s.minQty) help.textContent = "Con menos de " + nf.format(s.minQty) + " fotos el precio es de " + moneyShort(unit) + " por foto. A partir de " + nf.format(s.minQty) + " fotos en adelante baja a " + moneyShort(c(s.unitPrice)) + ".";
       else help.textContent = nf.format(qty) + " × " + moneyShort(unit) + " = " + money(base);
 
       var montage = hasMontage ? Pricing.montageCents(mQty) : 0;

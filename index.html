@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
-  <link rel="preload" as="image" href="assets/jorge_arreola/ja_08_maternidad_estudio.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/comparador/pareja_01_despues_retoque.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -26,8 +26,7 @@
   <header class="nav" id="nav">
     <div class="nav__inner wrap">
       <a class="logo" href="#inicio" aria-label="Inicio">
-        <span class="logo__mark" aria-hidden="true"></span>
-        <span class="logo__text"><strong data-brand>Edición Fotográfica</strong><small data-tagline>Postproducción para fotógrafos</small></span>
+        <img class="logo__img" src="assets/iconos/logo-96.webp" srcset="assets/iconos/logo-96.webp 1x, assets/iconos/logo.webp 2x" width="262" height="96" alt="Servicio de Edición Fotográfica · Postproducción profesional">
       </a>
       <nav class="nav__links" id="menu" aria-label="Principal">
         <a href="#servicios">Servicios</a>
@@ -45,24 +44,53 @@
   </header>
 
   <main id="contenido">
-    <!-- ================= HERO ================= -->
+    <!-- ================= HERO: COMPARADOR ANTES / DESPUÉS ================= -->
     <section class="hero" id="inicio">
-      <div class="hero__media">
-        <img src="assets/jorge_arreola/ja_08_maternidad_estudio.webp" width="1800" height="1800" alt="Sesión de maternidad en estudio en clave baja, fotografía editada" fetchpriority="high">
-      </div>
-      <div class="hero__content wrap">
-        <p class="eyebrow">Postproducción especializada · Lightroom Classic &amp; Photoshop</p>
-        <h1>Tu fotografía.<br><span>Nuestro cuidado</span> en cada detalle.</h1>
-        <p class="hero__lead">Revelado por volumen y retoque profesional para fotógrafos que buscan entregar galerías impecables.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#cotizador">Cotizar edición</a>
-          <a class="btn btn--ghost" href="#antes-despues">Ver resultados</a>
+      <div class="hero__inner wrap">
+        <div class="hero__copy">
+          <p class="eyebrow">Postproducción especializada · Lightroom Classic &amp; Photoshop</p>
+          <h1>Tu fotografía.<br><span>Nuestro cuidado</span> en cada detalle.</h1>
+          <p class="hero__lead">Revelado por volumen y retoque profesional para fotógrafos que buscan entregar galerías impecables. Desliza la barra y compara el antes y el después.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#cotizador">Cotizar edición</a>
+            <a class="btn btn--ghost" href="#antes-despues">Ver qué cambia</a>
+          </div>
+          <dl class="hero__facts">
+            <div><dt><span data-price="revelado-package">$1,500</span></dt><dd><span data-qty="revelado-package">500</span> fotos · revelado por volumen</dd></div>
+            <div><dt><span data-price="retrato">$30</span></dt><dd>por foto · retoque de retrato<span data-if-retrato-min>, a partir de <span data-qty="retrato-min">50</span> fotos en adelante</span></dd></div>
+            <div><dt><span data-price="editorial">$50</span></dt><dd>por foto · retoque editorial</dd></div>
+          </dl>
         </div>
-        <dl class="hero__facts">
-          <div><dt><span data-price="revelado-package">$1,500</span></dt><dd><span data-qty="revelado-package">500</span> fotos revelado por volumen</dd></div>
-          <div><dt><span data-price="retrato">$30</span></dt><dd>por foto · retoque de retrato<span data-if-retrato-min> (desde <span data-qty="retrato-min">50</span>)</span></dd></div>
-          <div><dt><span data-price="editorial">$50</span></dt><dd>por foto · retoque editorial</dd></div>
-        </dl>
+
+        <div class="hero__stage" id="compareStage">
+          <div class="compare" id="compare" style="--pos:50%; --ratio:1333/2000">
+            <div class="compare__zoomer">
+              <img class="compare__img compare__after" src="assets/comparador/pareja_01_despues_retoque.webp" width="1333" height="2000" alt="Después: retrato de pareja retocado" fetchpriority="high" draggable="false">
+              <div class="compare__before" aria-hidden="true">
+                <img class="compare__img" src="assets/comparador/pareja_01_antes_original.webp" width="1333" height="2000" alt="" fetchpriority="high" draggable="false">
+              </div>
+            </div>
+            <span class="compare__label compare__label--before">Antes</span>
+            <span class="compare__label compare__label--after">Después</span>
+            <div class="compare__handle" aria-hidden="true">
+              <span class="compare__knob"><svg class="ico" aria-hidden="true"><use href="#i-arrows"/></svg></span>
+            </div>
+            <input class="compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después: porcentaje visible de la foto original">
+            <div class="zoom" role="group" aria-label="Zoom">
+              <button type="button" class="zoom__btn" data-zoom="in" aria-label="Acercar"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <button type="button" class="zoom__btn" data-zoom="out" aria-label="Alejar"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <button type="button" class="zoom__btn" data-zoom="full" aria-label="Pantalla completa"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></button>
+            </div>
+            <span class="zoom__level" aria-live="polite"></span>
+          </div>
+          <div class="pairs" role="tablist" aria-label="Elegir ejemplo de antes y después">
+            <button type="button" role="tab" class="pair is-active" aria-selected="true" data-pair="0">Retrato de pareja</button>
+            <button type="button" role="tab" class="pair" aria-selected="false" data-pair="1">Editorial</button>
+            <button type="button" role="tab" class="pair" aria-selected="false" data-pair="2">XV · kiosco</button>
+            <button type="button" role="tab" class="pair" aria-selected="false" data-pair="3">XV · vestido rojo</button>
+          </div>
+          <p class="hero__hint"><span id="pairService">Retoque de retrato</span> · Arrastra la barra · Doble clic o <strong>+</strong> para hacer zoom y moverte por la foto</p>
+        </div>
       </div>
     </section>
 
@@ -111,7 +139,7 @@
             </div>
             <h3>Retoque de retrato y graduación</h3>
             <p class="service__for">Retratos, graduaciones y sesiones individuales con acabado natural.</p>
-            <p class="price"><strong data-price="retrato">$30</strong> <span>MXN por fotografía<span data-if-retrato-min> · desde <span data-qty="retrato-min">50</span> fotos</span></span></p>
+            <p class="price"><strong data-price="retrato">$30</strong> <span>MXN por fotografía<span data-if-retrato-min> · a partir de <span data-qty="retrato-min">50</span> fotos en adelante</span></span></p>
             <p class="service__note"><span data-if-retrato-min>Con menos de <span data-qty="retrato-min">50</span> fotos el precio es de <span data-price="retrato-below">$40</span> MXN por foto. </span>Retoque moderado que respeta la textura y la naturalidad del rostro.</p>
             <ul class="list list--check">
               <li>Retoque moderado y natural de piel e imperfecciones pequeñas</li>
@@ -158,45 +186,15 @@
       </div>
     </section>
 
-    <!-- ================= ANTES Y DESPUÉS ================= -->
+    <!-- ================= ANTES Y DESPUÉS: DETALLE ================= -->
     <section class="section section--alt" id="antes-despues">
       <div class="wrap">
-        <div class="compare-layout">
-          <div class="compare-copy reveal">
-            <p class="eyebrow">Antes y después</p>
-            <h2>Desliza y compara la misma toma.</h2>
-            <p class="section__lead">Original a la izquierda, versión editada a la derecha. Arrastra la línea central con el mouse o el dedo, o usa las flechas del teclado.</p>
-            <div class="pairs" role="tablist" aria-label="Elegir ejemplo">
-              <button type="button" role="tab" class="pair is-active" aria-selected="true" data-pair="0">Retrato de pareja</button>
-              <button type="button" role="tab" class="pair" aria-selected="false" data-pair="1">Editorial</button>
-              <button type="button" role="tab" class="pair" aria-selected="false" data-pair="2">XV · kiosco</button>
-              <button type="button" role="tab" class="pair" aria-selected="false" data-pair="3">XV · vestido rojo</button>
-            </div>
-            <p class="pair__service" id="pairService">Retoque de retrato</p>
-            <ul class="list list--dot" id="pairNotes">
-              <li><strong>Piel:</strong> tono unificado y limpieza de imperfecciones, conservando la textura.</li>
-              <li><strong>Color:</strong> balance más cálido y tonos de piel equilibrados entre ambos rostros.</li>
-              <li><strong>Luz y fondo:</strong> exposición corregida y fondo limpio para una imagen lista para entregar.</li>
-              <li><strong>Detalle:</strong> prendas y accesorios con mejor definición y contraste.</li>
-            </ul>
-            <a class="btn btn--primary" href="#cotizador" id="pairCta" data-select-service="retrato">Cotizar este retoque</a>
-          </div>
-
-          <div class="compare-stage">
-            <div class="compare reveal" id="compare" style="--pos:50%; --ratio:1333/2000">
-              <img class="compare__img compare__after" src="assets/comparador/pareja_01_despues_retoque.webp" width="1333" height="2000" alt="Después: retrato de pareja retocado" loading="lazy" draggable="false">
-              <div class="compare__before" aria-hidden="true">
-                <img class="compare__img" src="assets/comparador/pareja_01_antes_original.webp" width="1333" height="2000" alt="" loading="lazy" draggable="false">
-              </div>
-              <span class="compare__label compare__label--before">Antes</span>
-              <span class="compare__label compare__label--after">Después</span>
-              <div class="compare__handle" aria-hidden="true">
-                <span class="compare__knob"><svg class="ico" aria-hidden="true"><use href="#i-arrows"/></svg></span>
-              </div>
-              <input class="compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después: porcentaje visible de la foto original">
-            </div>
-          </div>
-        </div>
+        <header class="section__head reveal">
+          <p class="eyebrow">Antes y después</p>
+          <h2>Qué cambia en cada edición.</h2>
+          <p class="section__lead">Las cuatro comparaciones de la portada son la misma toma: el archivo original y la versión entregada. Elige una para verla en el comparador.</p>
+        </header>
+        <div class="pair-cards" id="pairCards"><!-- Generado desde js/comparison.js --></div>
 
         <div class="refs">
           <header class="refs__head reveal">
@@ -241,7 +239,7 @@
             <p class="eyebrow">Muestrario</p>
             <h2>Trabajos de Jorge Arreola Fotografía.</h2>
           </div>
-          <p class="section__lead showcase__lead">Una selección de fotografías ya editadas de nuestro portafolio: bodas, XV años, retrato, maternidad, comercial y gastronomía.</p>
+          <p class="section__lead showcase__lead">Una selección de fotografías ya editadas de nuestro portafolio: bodas, XV años, eventos, retrato, maternidad, comercial y gastronomía.</p>
         </header>
         <div class="showcase">
           <figure class="showcase__item s-a reveal"><button type="button" data-lightbox="muestrario" data-full="assets/jorge_arreola/ja_01_boda_velo_contraluz.webp" data-caption="Boda · retrato con velo a contraluz"><img src="assets/miniaturas/ja_01_boda_velo_contraluz_min.webp" width="900" height="720" alt="Pareja de novios frente a frente bajo el velo, a contraluz con cielo azul" loading="lazy"></button><figcaption>Boda</figcaption></figure>
@@ -254,6 +252,21 @@
           <figure class="showcase__item s-h reveal"><button type="button" data-lightbox="muestrario" data-full="assets/jorge_arreola/ja_06_xv_vestido_rosa.webp" data-caption="XV años · vestido rosa"><img src="assets/miniaturas/ja_06_xv_vestido_rosa_min.webp" width="720" height="1080" alt="Quinceañera con vestido rosa brillante y ramo frente a muro antiguo" loading="lazy"></button><figcaption>XV años</figcaption></figure>
           <figure class="showcase__item s-i reveal"><button type="button" data-lightbox="muestrario" data-full="assets/jorge_arreola/ja_09_comercial_producto.webp" data-caption="Comercial · fotografía de producto con modelos"><img src="assets/miniaturas/ja_09_comercial_producto_min.webp" width="900" height="770" alt="Dos modelos sosteniendo un producto cosmético sobre fondo naranja" loading="lazy"></button><figcaption>Comercial</figcaption></figure>
           <figure class="showcase__item s-j reveal"><button type="button" data-lightbox="muestrario" data-full="assets/jorge_arreola/ja_10_gastronomia.webp" data-caption="Gastronomía · emplatado"><img src="assets/miniaturas/ja_10_gastronomia_min.webp" width="900" height="900" alt="Postre emplatado con frutos rojos sobre plato verde, vista cenital" loading="lazy"></button><figcaption>Gastronomía</figcaption></figure>
+        </div>
+        <div class="events">
+          <header class="events__head reveal">
+            <h3>Eventos</h3>
+            <p>Bodas, XV años, bautizos y fiestas: coberturas completas reveladas con color y luz consistentes.</p>
+          </header>
+          <div class="events__grid">
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_01_boda_ceremonia.webp" data-caption="Boda · ceremonia"><img src="assets/miniaturas/evento_01_boda_ceremonia_min.webp" width="900" height="564" alt="Novios besándose bajo un arco de flores iluminado" loading="lazy"></button><figcaption>Boda</figcaption></figure>
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_02_boda_recepcion.webp" data-caption="Boda · entrada a la recepción"><img src="assets/miniaturas/evento_02_boda_recepcion_min.webp" width="900" height="720" alt="Novios entrando a la recepción rodeados de invitados" loading="lazy"></button><figcaption>Recepción</figcaption></figure>
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_03_baile.webp" data-caption="Evento · baile con efectos de luz"><img src="assets/miniaturas/evento_03_baile_min.webp" width="900" height="600" alt="Pareja abrazada en la pista con humo y luces azules" loading="lazy"></button><figcaption>Baile</figcaption></figure>
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_04_cortejo.webp" data-caption="Boda · cortejo"><img src="assets/miniaturas/evento_04_cortejo_min.webp" width="900" height="720" alt="Novios con damas y caballeros de honor sobre fondo oscuro" loading="lazy"></button><figcaption>Cortejo</figcaption></figure>
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_05_familia.webp" data-caption="Boda · foto familiar"><img src="assets/miniaturas/evento_05_familia_min.webp" width="900" height="600" alt="Foto grupal de los novios con familiares en la iglesia" loading="lazy"></button><figcaption>Familia</figcaption></figure>
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_06_bautizo.webp" data-caption="Bautizo · retrato en la iglesia"><img src="assets/miniaturas/evento_06_bautizo_min.webp" width="900" height="600" alt="Bebé con ropa blanca de bautizo en el pasillo de la iglesia" loading="lazy"></button><figcaption>Bautizo</figcaption></figure>
+          <figure class="events__item reveal"><button type="button" data-lightbox="eventos" data-full="assets/eventos/evento_08_infantil.webp" data-caption="Fiesta infantil"><img src="assets/miniaturas/evento_08_infantil_min.webp" width="900" height="600" alt="Niño con sombrero en su fiesta infantil" loading="lazy"></button><figcaption>Infantil</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
@@ -439,7 +452,7 @@
           </details>
           <details class="reveal" data-if-retrato-min>
             <summary>¿Hay un mínimo de fotos para el retoque de retrato?</summary>
-            <p>La tarifa de <span data-price="retrato">$30</span> MXN por foto aplica desde <span data-qty="retrato-min">50</span> fotografías. Con menos de <span data-qty="retrato-min">50</span> el precio es de <span data-price="retrato-below">$40</span> MXN por foto. El cotizador lo calcula automáticamente.</p>
+            <p>La tarifa de <span data-price="retrato">$30</span> MXN por foto aplica a partir de <span data-qty="retrato-min">50</span> fotografías en adelante. Con menos de <span data-qty="retrato-min">50</span> el precio es de <span data-price="retrato-below">$40</span> MXN por foto. El cotizador lo calcula automáticamente.</p>
           </details>
           <details class="reveal">
             <summary>¿Qué pasa con fotomontajes o trabajos especiales?</summary>
@@ -472,8 +485,7 @@
     <div class="wrap footer__grid">
       <div>
         <a class="logo" href="#inicio" aria-label="Volver al inicio">
-          <span class="logo__mark" aria-hidden="true"></span>
-          <span class="logo__text"><strong data-brand>Edición Fotográfica</strong><small data-tagline>Postproducción para fotógrafos</small></span>
+          <img class="logo__img logo__img--lg" src="assets/iconos/logo.webp" width="436" height="160" alt="Servicio de Edición Fotográfica · Postproducción profesional" loading="lazy">
         </a>
         <p class="footer__text">Revelado por volumen en Lightroom Classic y retoque individual en Photoshop, como servicio para fotógrafos.</p>
       </div>
@@ -600,6 +612,7 @@
       <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
       <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M10.3 3h3.4l.5 2.4 1.8.8 2.1-1.3 2.4 2.4-1.3 2.1.8 1.8 2.4.5v3.4l-2.4.5-.8 1.8 1.3 2.1-2.4 2.4-2.1-1.3-1.8.8-.5 2.4h-3.4l-.5-2.4-1.8-.8-2.1 1.3-2.4-2.4 1.3-2.1-.8-1.8L1.6 13.7v-3.4L4 9.8l.8-1.8-1.3-2.1 2.4-2.4L8 4.8l1.8-.8z"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
       <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 15.5L20 20M11 8.5v5M8.5 11h5"/></symbol>
     </defs>
   </svg>
