@@ -10,13 +10,13 @@
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Edición Fotográfica · Postproducción para fotógrafos">
   <meta property="og:description" content="Revelado por volumen y retoque profesional para fotógrafos que buscan entregar galerías impecables. Cotizador automático.">
-  <meta property="og:image" content="https://jorgearreolawebmx.github.io/edicion-fotografica/assets/galeria_retoque/editorial_referencia_retrato_original.webp">
+  <meta property="og:image" content="https://jorgearreolawebmx.github.io/edicion-fotografica/assets/comparador/pareja_02_editorial_despues.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/iconos/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
-  <link rel="preload" as="image" href="assets/galeria_retoque/editorial_referencia_retrato_original.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/jorge_arreola/ja_08_maternidad_estudio.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="inicio">
       <div class="hero__media">
-        <img src="assets/galeria_retoque/editorial_referencia_retrato_original.webp" width="1800" height="1200" alt="Retrato editorial de una mujer de perfil sobre fondo oscuro, con gargantilla roja" fetchpriority="high">
+        <img src="assets/jorge_arreola/ja_08_maternidad_estudio.webp" width="1800" height="1800" alt="Sesión de maternidad en estudio en clave baja, fotografía editada" fetchpriority="high">
       </div>
       <div class="hero__content wrap">
         <p class="eyebrow">Postproducción especializada · Lightroom Classic &amp; Photoshop</p>
@@ -60,7 +60,7 @@
         </div>
         <dl class="hero__facts">
           <div><dt><span data-price="revelado-package">$1,500</span></dt><dd><span data-qty="revelado-package">500</span> fotos revelado por volumen</dd></div>
-          <div><dt><span data-price="retrato">$30</span></dt><dd>por foto · retoque de retrato</dd></div>
+          <div><dt><span data-price="retrato">$30</span></dt><dd>por foto · retoque de retrato<span data-if-retrato-min> (desde <span data-qty="retrato-min">50</span>)</span></dd></div>
           <div><dt><span data-price="editorial">$50</span></dt><dd>por foto · retoque editorial</dd></div>
         </dl>
       </div>
@@ -111,8 +111,8 @@
             </div>
             <h3>Retoque de retrato y graduación</h3>
             <p class="service__for">Retratos, graduaciones y sesiones individuales con acabado natural.</p>
-            <p class="price"><strong data-price="retrato">$30</strong> <span>MXN por fotografía</span></p>
-            <p class="service__note">Retoque moderado que respeta la textura y la naturalidad del rostro.</p>
+            <p class="price"><strong data-price="retrato">$30</strong> <span>MXN por fotografía<span data-if-retrato-min> · desde <span data-qty="retrato-min">50</span> fotos</span></span></p>
+            <p class="service__note"><span data-if-retrato-min>Con menos de <span data-qty="retrato-min">50</span> fotos el precio es de <span data-price="retrato-below">$40</span> MXN por foto. </span>Retoque moderado que respeta la textura y la naturalidad del rostro.</p>
             <ul class="list list--check">
               <li>Retoque moderado y natural de piel e imperfecciones pequeñas</li>
               <li>Corrección de color y tono de piel</li>
@@ -150,7 +150,7 @@
             </ul>
             <div class="exclude">
               <p class="exclude__title">Se cotiza aparte</p>
-              <p>Fotomontajes, reconstrucción extensa, sustitución compleja de fondos, eliminación de objetos grandes o manipulación avanzada, después de revisar la imagen.</p>
+              <p>Fotomontajes desde <span data-price="fotomontaje">$300</span> MXN por foto (según complejidad). Reconstrucción extensa, sustitución compleja de fondos, eliminación de objetos grandes o manipulación avanzada se cotizan después de revisar la imagen.</p>
             </div>
             <a class="btn btn--primary" href="#cotizador" data-select-service="editorial">Cotizar editorial</a>
           </article>
@@ -165,27 +165,36 @@
           <div class="compare-copy reveal">
             <p class="eyebrow">Antes y después</p>
             <h2>Desliza y compara la misma toma.</h2>
-            <p class="section__lead">Original de cámara a la izquierda, versión retocada a la derecha. Arrastra la línea central con el mouse o el dedo, o usa las flechas del teclado.</p>
-            <ul class="list list--dot">
+            <p class="section__lead">Original a la izquierda, versión editada a la derecha. Arrastra la línea central con el mouse o el dedo, o usa las flechas del teclado.</p>
+            <div class="pairs" role="tablist" aria-label="Elegir ejemplo">
+              <button type="button" role="tab" class="pair is-active" aria-selected="true" data-pair="0">Retrato de pareja</button>
+              <button type="button" role="tab" class="pair" aria-selected="false" data-pair="1">Editorial</button>
+              <button type="button" role="tab" class="pair" aria-selected="false" data-pair="2">XV · kiosco</button>
+              <button type="button" role="tab" class="pair" aria-selected="false" data-pair="3">XV · vestido rojo</button>
+            </div>
+            <p class="pair__service" id="pairService">Retoque de retrato</p>
+            <ul class="list list--dot" id="pairNotes">
               <li><strong>Piel:</strong> tono unificado y limpieza de imperfecciones, conservando la textura.</li>
               <li><strong>Color:</strong> balance más cálido y tonos de piel equilibrados entre ambos rostros.</li>
               <li><strong>Luz y fondo:</strong> exposición corregida y fondo limpio para una imagen lista para entregar.</li>
               <li><strong>Detalle:</strong> prendas y accesorios con mejor definición y contraste.</li>
             </ul>
-            <a class="btn btn--primary" href="#cotizador" data-select-service="retrato">Cotizar retoque</a>
+            <a class="btn btn--primary" href="#cotizador" id="pairCta" data-select-service="retrato">Cotizar este retoque</a>
           </div>
 
-          <div class="compare reveal" id="compare" style="--pos:50%">
-            <img class="compare__img compare__after" src="assets/comparador/pareja_01_despues_retoque.webp" width="1333" height="2000" alt="Después: retrato de pareja retocado" loading="lazy" draggable="false">
-            <div class="compare__before" aria-hidden="true">
-              <img class="compare__img" src="assets/comparador/pareja_01_antes_original.webp" width="1333" height="2000" alt="" loading="lazy" draggable="false">
+          <div class="compare-stage">
+            <div class="compare reveal" id="compare" style="--pos:50%; --ratio:1333/2000">
+              <img class="compare__img compare__after" src="assets/comparador/pareja_01_despues_retoque.webp" width="1333" height="2000" alt="Después: retrato de pareja retocado" loading="lazy" draggable="false">
+              <div class="compare__before" aria-hidden="true">
+                <img class="compare__img" src="assets/comparador/pareja_01_antes_original.webp" width="1333" height="2000" alt="" loading="lazy" draggable="false">
+              </div>
+              <span class="compare__label compare__label--before">Antes</span>
+              <span class="compare__label compare__label--after">Después</span>
+              <div class="compare__handle" aria-hidden="true">
+                <span class="compare__knob"><svg class="ico" aria-hidden="true"><use href="#i-arrows"/></svg></span>
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después: porcentaje visible de la foto original">
             </div>
-            <span class="compare__label compare__label--before">Antes</span>
-            <span class="compare__label compare__label--after">Después</span>
-            <div class="compare__handle" aria-hidden="true">
-              <span class="compare__knob"><svg class="ico" aria-hidden="true"><use href="#i-arrows"/></svg></span>
-            </div>
-            <input class="compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después: porcentaje visible de la foto original">
           </div>
         </div>
 
@@ -304,7 +313,7 @@
             </fieldset>
 
             <fieldset class="step">
-              <legend><span class="step__n">3</span> Trabajos adicionales <small>(opcional · requieren revisión)</small></legend>
+              <legend><span class="step__n">3</span> Trabajos adicionales <small>(opcional)</small></legend>
               <div class="extras" id="extras">
                 <!-- Casillas generadas desde config.js -->
               </div>
@@ -331,17 +340,18 @@
               <h3 id="summaryTitle" class="summary__service" data-out="service">—</h3>
               <p class="summary__rule" data-out="rule"></p>
               <div class="summary__total">
-                <span>Total</span>
+                <span data-out="totalLabel">Total</span>
                 <strong data-out="total" aria-live="polite">—</strong>
               </div>
               <dl class="summary__rows">
                 <div><dt>Fotografías</dt><dd data-out="qty">—</dd></div>
                 <div><dt data-out="unitLabel">Precio por foto</dt><dd data-out="unit">—</dd></div>
+                <div data-out="montageRow" hidden><dt>Fotomontaje</dt><dd data-out="montage">—</dd></div>
                 <div><dt>Anticipo (<span data-out="depositPct">50</span>%)</dt><dd data-out="deposit">—</dd></div>
                 <div><dt>Saldo al entregar</dt><dd data-out="balance">—</dd></div>
               </dl>
               <div class="summary__extras" data-out="extrasBox" hidden>
-                <p><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> El trabajo adicional requiere revisión y cotización personalizada.</p>
+                <p><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> <span data-out="extrasNote">El trabajo adicional requiere revisión y cotización personalizada.</span></p>
                 <ul data-out="extrasList"></ul>
               </div>
               <button type="button" class="btn btn--primary btn--block" id="waSend">
@@ -427,9 +437,13 @@
             <summary>¿Por qué el revelado de pocas fotos tiene un mínimo?</summary>
             <p>De 1 a <span data-qty="revelado-minupto">100</span> fotografías aplica una tarifa mínima de <span data-price="revelado-min">$500</span> MXN. A partir de ahí, el cotizador calcula el importe exacto según la cantidad.</p>
           </details>
+          <details class="reveal" data-if-retrato-min>
+            <summary>¿Hay un mínimo de fotos para el retoque de retrato?</summary>
+            <p>La tarifa de <span data-price="retrato">$30</span> MXN por foto aplica desde <span data-qty="retrato-min">50</span> fotografías. Con menos de <span data-qty="retrato-min">50</span> el precio es de <span data-price="retrato-below">$40</span> MXN por foto. El cotizador lo calcula automáticamente.</p>
+          </details>
           <details class="reveal">
             <summary>¿Qué pasa con fotomontajes o trabajos especiales?</summary>
-            <p>Fotomontajes, sustitución o reconstrucción de fondos, eliminación de objetos grandes, retoque de prendas complejo y otras manipulaciones avanzadas requieren revisar la imagen y se cotizan de forma personalizada. Puedes marcarlos en el cotizador.</p>
+            <p>El fotomontaje tiene un precio base de <span data-price="fotomontaje">$300</span> MXN por foto, que puede aumentar según la complejidad. Sustitución o reconstrucción de fondos, eliminación de objetos grandes, retoque de prendas complejo y otras manipulaciones avanzadas requieren revisar la imagen y se cotizan de forma personalizada. Puedes marcarlos en el cotizador.</p>
           </details>
           <details class="reveal">
             <summary>¿Cómo debo enviar mi material?</summary>
@@ -478,8 +492,82 @@
     </div>
     <div class="wrap footer__bottom">
       <p>© <span id="year">2026</span> <span data-brand>Edición Fotográfica</span>. Todos los derechos reservados.</p>
+      <button type="button" class="gear" id="adminOpen" aria-label="Panel administrativo" title="Panel administrativo"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
     </div>
   </footer>
+
+  <!-- ================= PANEL ADMINISTRATIVO ================= -->
+  <dialog class="admin" id="admin" aria-labelledby="adminTitle">
+    <div class="admin__head">
+      <h2 id="adminTitle"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg> Panel administrativo</h2>
+      <button type="button" class="admin__x" data-admin="close" aria-label="Cerrar panel"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <form class="admin__login" id="adminLogin" autocomplete="on">
+      <p>Acceso solo para el administrador.</p>
+      <input type="text" name="username" value="admin" autocomplete="username" hidden>
+      <label for="adminPass">Contraseña</label>
+      <input id="adminPass" type="password" autocomplete="current-password" required>
+      <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+      <p class="admin__msg" id="adminLoginMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <form class="admin__form" id="adminForm" hidden novalidate>
+      <fieldset>
+        <legend>Revelado por volumen</legend>
+        <div class="admin__grid">
+          <label>Tarifa mínima (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.revelado.minimumPrice"></label>
+          <label>Cubre hasta (fotos)<input type="number" step="1" min="0" data-k="SERVICES.revelado.minimumUpTo"></label>
+          <label>Precio por foto adicional (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.revelado.tierRate"></label>
+          <label>Fotos del paquete<input type="number" step="1" min="1" data-k="SERVICES.revelado.packageQty"></label>
+          <label>Precio por foto después del paquete (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.revelado.overRate"></label>
+          <p class="admin__calc" id="adminPkg"></p>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Retoque de retrato y graduación</legend>
+        <div class="admin__grid">
+          <label>Precio por foto (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.retrato.unitPrice"></label>
+          <label>Mínimo de fotos (0 = sin mínimo)<input type="number" step="1" min="0" data-k="SERVICES.retrato.minQty"></label>
+          <label>Precio por foto bajo el mínimo (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.retrato.belowMinUnitPrice"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Retoque editorial</legend>
+        <div class="admin__grid">
+          <label>Precio por foto (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.editorial.unitPrice"></label>
+          <label>Mínimo de fotos (0 = sin mínimo)<input type="number" step="1" min="0" data-k="SERVICES.editorial.minQty"></label>
+          <label>Precio por foto bajo el mínimo (MXN)<input type="number" step="0.01" min="0" data-k="SERVICES.editorial.belowMinUnitPrice"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Extras y condiciones</legend>
+        <div class="admin__grid">
+          <label>Fotomontaje, precio base por foto (MXN)<input type="number" step="0.01" min="0" data-k="EXTRA_PRICES.fotomontaje"></label>
+          <label>Anticipo (%)<input type="number" step="1" min="0" max="100" data-k="DEPOSIT_PERCENT"></label>
+          <label>Días de entrega de referencia<input type="number" step="1" min="1" data-k="DELIVERY_DAYS_REFERENCE"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Datos del negocio</legend>
+        <div class="admin__grid">
+          <label>Nombre comercial<input type="text" maxlength="60" data-k="BRAND_NAME" data-text></label>
+          <label>WhatsApp (con código de país, ej. 52 + 10 dígitos)<input type="tel" inputmode="numeric" maxlength="15" placeholder="521234567890" data-k="WHATSAPP_NUMBER" data-text></label>
+        </div>
+      </fieldset>
+      <div class="admin__actions">
+        <button class="btn btn--primary" type="submit">Guardar cambios</button>
+        <button class="btn btn--ghost" type="button" data-admin="logout">Salir</button>
+      </div>
+      <p class="admin__msg" id="adminMsg" role="status" aria-live="polite"></p>
+      <details class="admin__pass">
+        <summary>Cambiar contraseña</summary>
+        <label for="adminNewPass">Nueva contraseña (mínimo 8 caracteres)</label>
+        <input id="adminNewPass" type="password" autocomplete="new-password" minlength="8">
+        <button class="btn btn--ghost" type="button" data-admin="password">Actualizar contraseña</button>
+      </details>
+    </form>
+  </dialog>
 
   <!-- ================= VISOR (LIGHTBOX) ================= -->
   <dialog class="lightbox" id="lightbox" aria-label="Visor de imágenes">
@@ -511,6 +599,7 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
       <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M10.3 3h3.4l.5 2.4 1.8.8 2.1-1.3 2.4 2.4-1.3 2.1.8 1.8 2.4.5v3.4l-2.4.5-.8 1.8 1.3 2.1-2.4 2.4-2.1-1.3-1.8.8-.5 2.4h-3.4l-.5-2.4-1.8-.8-2.1 1.3-2.4-2.4 1.3-2.1-.8-1.8L1.6 13.7v-3.4L4 9.8l.8-1.8-1.3-2.1 2.4-2.4L8 4.8l1.8-.8z"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
       <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 15.5L20 20M11 8.5v5M8.5 11h5"/></symbol>
     </defs>
   </svg>
@@ -520,5 +609,6 @@
   <script src="js/comparison.js" defer></script>
   <script src="js/gallery.js" defer></script>
   <script src="js/quote.js" defer></script>
+  <script src="js/admin.js" defer></script>
 </body>
 </html>

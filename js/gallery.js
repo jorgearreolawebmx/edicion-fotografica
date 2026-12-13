@@ -2,26 +2,21 @@
 (function () {
   "use strict";
 
-  /* Fotografías del kit (nombres únicos del manifiesto).
+  /* Fotografías del kit (nombres únicos del manifiesto). Las tomas que ya forman
+     pareja antes/después se muestran en el comparador y no se repiten aquí.
      tags: eventos | xv | retrato | editorial */
   var PHOTOS = [
     { f: "galeria_retoque/valeria_retoque_img_4462", w: 1200, h: 1800, tags: ["xv", "retrato"], alt: "Quinceañera con ramo de rosas y corona sobre fondo gris" },
-    { f: "galeria_eventos/evento_xv_referencia_dsc01396_toma_02", w: 1200, h: 1800, tags: ["eventos", "xv"], alt: "Quinceañera con vestido rosa en un kiosco blanco rodeado de árboles de otoño" },
-    { f: "galeria_retoque/editorial_referencia_retrato_estudio", w: 1800, h: 1200, tags: ["editorial", "retrato"], alt: "Retrato editorial de perfil sobre fondo blanco con gargantilla roja" },
     { f: "galeria_retoque/valeria_retoque_img_4619", w: 1200, h: 1800, tags: ["xv", "editorial"], alt: "Quinceañera recostada sobre la falda del vestido con una rosa roja" },
     { f: "galeria_retoque/valeria_retoque_img_4805", w: 1800, h: 1200, tags: ["eventos", "xv"], alt: "Quinceañera sonriendo frente a su pastel de XV años" },
     { f: "galeria_retoque/valeria_retoque_img_4557", w: 1439, h: 1800, tags: ["xv", "retrato", "editorial"], alt: "Quinceañera con una rosa en clave alta" },
-    { f: "galeria_eventos/evento_xv_referencia_img4978_toma_01", w: 1800, h: 1200, tags: ["eventos", "xv"], alt: "Quinceañera con vestido rojo extendido sobre piso de madera" },
     { f: "galeria_retoque/valeria_retoque_img_4859", w: 1200, h: 1800, tags: ["eventos", "xv"], alt: "Retrato familiar de quinceañera con sus padres y hermana" },
     { f: "galeria_retoque/valeria_retoque_img_4635", w: 1200, h: 1800, tags: ["xv", "editorial"], alt: "Quinceañera recostada con una rosa roja, tonos rosados" },
     { f: "galeria_retoque/valeria_retoque_img_4423", w: 1200, h: 1800, tags: ["xv", "retrato"], alt: "Quinceañera con corona sosteniendo un ramo de rosas" },
     { f: "galeria_retoque/valeria_retoque_img_4882", w: 1800, h: 1200, tags: ["eventos", "xv"], alt: "Quinceañera junto a sus padres en estudio blanco" },
-    { f: "galeria_eventos/evento_xv_referencia_dsc01396_toma_01", w: 1200, h: 1800, tags: ["eventos", "xv"], alt: "Quinceañera con vestido rosa sentada en un kiosco" },
     { f: "galeria_retoque/valeria_retoque_img_4621", w: 1548, h: 1800, tags: ["xv", "editorial"], alt: "Vista cenital de quinceañera sobre tul rosa" },
     { f: "galeria_retoque/valeria_retoque_img_4959", w: 1200, h: 1800, tags: ["eventos", "xv", "retrato"], alt: "Padre besando la frente de la quinceañera" },
-    { f: "galeria_retoque/editorial_referencia_retrato_original", w: 1800, h: 1200, tags: ["editorial", "retrato"], alt: "Retrato editorial de perfil sobre fondo oscuro con gargantilla roja" },
     { f: "galeria_retoque/valeria_retoque_img_4901", w: 1800, h: 1200, tags: ["eventos", "xv"], alt: "Quinceañera y su madre frente a frente con destello de luz" },
-    { f: "galeria_eventos/evento_xv_referencia_img4978_toma_02", w: 1800, h: 1200, tags: ["eventos", "xv"], alt: "Quinceañera con vestido rojo frente a ventanales" },
     { f: "galeria_retoque/valeria_retoque_img_4967", w: 1800, h: 1283, tags: ["eventos", "xv"], alt: "Quinceañera abrazada de su hermana en estudio blanco" }
   ];
   var LABEL = { eventos: "Eventos", xv: "XV años", retrato: "Retrato", editorial: "Editorial" };

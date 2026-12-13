@@ -16,7 +16,9 @@ js/main.js            Menú, marca, enlaces de WhatsApp, animaciones
 js/comparison.js      Comparador antes/después (mouse, tacto y teclado)
 js/gallery.js         Portafolio con filtros + visor de imágenes (lista de fotos aquí)
 js/quote.js           Cotizador y mensaje de WhatsApp
-assets/comparador/    Pareja real antes/después (pareja_01_*)
+js/admin.js           Panel administrativo (engranaje)
+apps-script/          Código del servidor del panel (Google Apps Script)
+assets/comparador/    4 parejas reales antes/después (pareja_01 … pareja_04, alineadas)
 assets/galeria_*      Fotos del kit para el portafolio
 assets/jorge_arreola/ Muestrario: 10 fotos editadas de Jorge Arreola Fotografía
 assets/referencias/   Composiciones antes/después estáticas (ref_02, 03, 04, 11)
@@ -24,13 +26,28 @@ assets/miniaturas/    Versiones ligeras para cuadrículas (*_min.webp)
 assets/iconos/        favicon.svg
 ```
 
+## Panel administrativo (ícono de engranaje)
+
+En el pie de página hay un ícono de engranaje (también se abre con `…/edicion-fotografica/#admin`).
+Con tu contraseña puedes cambiar todas las tarifas, el mínimo de fotos de retrato, el precio base del
+fotomontaje, el anticipo, los días de entrega, el nombre comercial y el WhatsApp. Al guardar, los cambios
+se ven al instante para todos los visitantes. También puedes cambiar la contraseña desde ahí.
+
+- Los datos se guardan en el proyecto de Google Apps Script **“Edicion Fotografica - Panel de precios”**
+  (código en `apps-script/Code.gs`, web app en `APPS_SCRIPT_URL` de `js/config.js`).
+- La contraseña solo existe como hash con sal; `apps-script/Secreto.gs` (hash inicial) no se sube a GitHub.
+- Si el panel no responde, la página usa los valores de `js/config.js`.
+- Para actualizar el script: `cd apps-script`, `clasp push -f` y `clasp update-deployment <ID> -d "nota"` (la URL no cambia).
+
 ## Cambiar datos (js/config.js)
 
 - `BRAND_NAME` / `BRAND_TAGLINE`: nombre comercial que aparece en menú, pie y título.
 - `WHATSAPP_NUMBER`: número con código de país, solo dígitos (México: `52` + 10 dígitos, p. ej. `521234567890`).
   Mientras contenga `X`, el botón de WhatsApp **no abre ningún enlace** y muestra un aviso.
 - `SERVICES`: tarifas. El revelado usa `minimumPrice` (500), `minimumUpTo` (100), `tierRate` (2.50),
-  `packageQty` (500) y `overRate` (3.00). Retrato y editorial usan `unitPrice` (30 / 50).
+  `packageQty` (500) y `overRate` (3.00). Retrato y editorial usan `unitPrice` (30 / 50),
+  `minQty` (retrato: 50) y `belowMinUnitPrice` (retrato: $40 por foto si son menos de 50).
+  `EXTRA_PRICES.fotomontaje`: $300 por foto (precio base; puede subir según complejidad).
   Todos los precios visibles en la página se generan desde aquí.
 - `DEPOSIT_PERCENT`, `DELIVERY_DAYS_REFERENCE`, `EXTRAS` (trabajos que requieren valoración, sin precio).
 

@@ -14,6 +14,12 @@ window.SITE_CONFIG = {
      y mostrará un aviso de que falta configurar el contacto. */
   WHATSAPP_NUMBER: "52XXXXXXXXXX",
 
+  /* ---------- Panel administrativo (ícono de engranaje) ----------
+     Dirección del web app de Google Apps Script que guarda los precios
+     editados desde el panel. Si queda vacío o no responde, el sitio usa
+     los valores de este archivo. */
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwAtaoQk40DOb5_nAkmqZkREgpFgz65mD2aJ4vGOitvkzyPaZ_9t0-soUjI13jde06R/exec",
+
   /* ---------- Formato de moneda ---------- */
   LOCALE: "es-MX",
   CURRENCY: "MXN",
@@ -41,22 +47,31 @@ window.SITE_CONFIG = {
       short: "Retoque retrato / graduación",
       software: "Photoshop",
       type: "perPhoto",
-      unitPrice: 30
+      unitPrice: 30,          // Precio por foto a partir de minQty fotos
+      minQty: 50,             // Mínimo de fotos para la tarifa normal
+      belowMinUnitPrice: 40   // Precio por foto si son menos de minQty
     },
     editorial: {
       name: "Retoque editorial profesional",
       short: "Retoque editorial",
       software: "Photoshop",
       type: "perPhoto",
-      unitPrice: 50
+      unitPrice: 50,
+      minQty: 0,              // 0 = sin mínimo
+      belowMinUnitPrice: 50
     }
   },
 
-  /* ---------- Trabajos que requieren valoración manual (sin precio) ---------- */
+  /* ---------- Precio base de extras (MXN por foto; puede subir según complejidad) ---------- */
+  EXTRA_PRICES: {
+    fotomontaje: 300
+  },
+
+  /* ---------- Trabajos adicionales (los que no tienen precio requieren valoración) ---------- */
   EXTRAS: [
     { id: "objetos", label: "Eliminar objetos grandes" },
     { id: "fondo", label: "Reconstruir / sustituir fondo" },
-    { id: "fotomontaje", label: "Fotomontaje" },
+    { id: "fotomontaje", label: "Fotomontaje", priced: true },
     { id: "prendas", label: "Retoque de prendas complejo" },
     { id: "otro", label: "Otro trabajo especial" }
   ]
